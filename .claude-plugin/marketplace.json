@@ -1,0 +1,14 @@
+{
+  "name": "plevsy-dev",
+  "description": "Plevsy for Claude Code: report every model call's tokens and model to Plevsy, attributed to ticket, repo and team. Never the prompt.",
+  "owner": {
+    "name": "Plevsy"
+  },
+  "plugins": [
+    {
+      "name": "plevsy",
+      "source": "./plugin",
+      "description": "Reports each Claude Code model call's usage to Plevsy from the transcript's usage block, with no prompt content. Needs `npx @plevsy/dev pair` once."
+    }
+  ]
+}

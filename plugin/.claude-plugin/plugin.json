@@ -1,0 +1,12 @@
+{
+  "name": "plevsy",
+  "version": "0.1.0",
+  "description": "Reports each Claude Code model call's tokens and model to Plevsy, attributed to ticket, repo and team. Never the prompt. Run `npx @plevsy/dev pair` once to say where to send.",
+  "author": {
+    "name": "Plevsy",
+    "url": "https://plevsy.com"
+  },
+  "homepage": "https://plevsy.com",
+  "repository": "https://github.com/plevsy/claude-plugin",
+  "license": "Apache-2.0"
+}
