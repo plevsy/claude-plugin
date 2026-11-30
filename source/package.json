@@ -1,0 +1,68 @@
+{
+  "name": "@plevsy/dev",
+  "version": "0.1.0",
+  "description": "Report your AI coding tools' usage to Plevsy, exactly: tokens and model per call, attributed to ticket, repo and team. Never the prompt.",
+  "license": "Apache-2.0",
+  "author": "Plevsy (https://plevsy.com)",
+  "homepage": "https://plevsy.com",
+  "bugs": {
+    "url": "https://github.com/plevsy/plevsy/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/plevsy/claude-plugin.git"
+  },
+  "keywords": [
+    "plevsy",
+    "claude-code",
+    "llm",
+    "cost",
+    "finops",
+    "developer"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "plevsy-dev": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "NOTICE",
+    "plugin",
+    "docs/PRIVACY.md",
+    "docs/CAPTURE.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "bench": "npm run build && node bench/hook.mjs",
+    "bench:check": "npm run build && node bench/hook.mjs --check",
+    "lint:package": "publint && node scripts/check-pack.mjs",
+    "check:plugin": "node scripts/check-plugin.mjs",
+    "prepublishOnly": "node scripts/check-publishable.mjs && npm run build && npm run lint:package",
+    "ci": "node scripts/ci.mjs"
+  },
+  "dependencies": {
+    "@plevsy/sdk": "^0.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.3",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "publint": "^0.3.24",
+    "tsup": "^8.5.1",
+    "typescript": "~6.0.3",
+    "vitest": "^5.0.2",
+    "yaml": "^2.9.1"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": false
+  }
+}
